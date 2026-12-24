@@ -97,3 +97,4 @@ the namespace start page. Install two DokuWiki plugins: **mathjax** for the
 formulas and **mermaid** for the diagrams. The conversion uses pandoc with the
 Lua filter `tools/dokuwiki.lua`.
 # JuliaTutorial
+# JuliaTutorial
