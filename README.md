@@ -76,6 +76,11 @@ tools/build-hugo.sh serve       # live preview at http://localhost:1313
 tools/build-hugo.sh --baseURL https://example.org/julia/
 ```
 
+On every push to `main` that touches `docs/` or `tools/hugo/`, the GitHub
+Actions workflow `.github/workflows/hugo.yaml` builds the same site and deploys
+it to GitHub Pages at https://julia-tutorial.molnar.ai (a CNAME record in the
+Route53 zone `molnar.ai` pointing to `molnarai.github.io`).
+
 `tools/hugo/` is a small self-contained site (no theme to install). It mounts
 `docs/` as its content folder, renders formulas with KaTeX and diagrams with
 Mermaid, and resolves the `.md` links.

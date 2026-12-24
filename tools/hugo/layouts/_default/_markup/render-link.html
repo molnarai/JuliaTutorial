@@ -1,0 +1,15 @@
+{{- /* Resolve relative links to other Markdown files (foo.md, foo.md#anchor) to the rendered page. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $href := .Destination -}}
+{{- if and (not $u.IsAbs) (strings.HasSuffix $u.Path ".md") -}}
+  {{- $target := .Page.GetPage $u.Path -}}
+  {{- if eq $u.Path "_index.md" }}{{ $target = site.Home }}{{ end -}}
+  {{- with $target -}}
+    {{- $href = .RelPermalink -}}
+    {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+  {{- else -}}
+    {{- warnf "broken link %q in %s" .Destination .Page.File.Path -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}

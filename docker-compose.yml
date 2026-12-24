@@ -1,0 +1,38 @@
+# Database servers for chapter 5 (docs/05-databases.md, notebooks/05-databases.ipynb).
+#
+#   docker compose up -d      start
+#   docker compose down -v    stop and delete the data
+#
+# The password is a throw-away value for local tutorial use only. The ports are
+# bound to localhost. Override host ports with PG_PORT, FUSEKI_PORT, NEO4J_HTTP_PORT.
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: julia
+      POSTGRES_PASSWORD: julia-tutorial
+      POSTGRES_DB: tutorial
+    ports:
+      - "127.0.0.1:${PG_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U julia -d tutorial"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  fuseki:
+    image: stain/jena-fuseki
+    environment:
+      ADMIN_PASSWORD: julia-tutorial
+      FUSEKI_DATASET_1: tutorial
+    ports:
+      - "127.0.0.1:${FUSEKI_PORT:-3030}:3030"
+
+  neo4j:
+    image: neo4j:5
+    environment:
+      NEO4J_AUTH: neo4j/julia-tutorial
+    ports:
+      - "127.0.0.1:${NEO4J_HTTP_PORT:-7474}:7474"
+      - "127.0.0.1:${NEO4J_BOLT_PORT:-7687}:7687"

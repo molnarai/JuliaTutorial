@@ -1,0 +1,6 @@
+build/
+.ipynb_checkpoints/
+tools/hugo/.hugo_build.lock
+tools/hugo/resources/
+*.jls
+tools/hugo/public/
