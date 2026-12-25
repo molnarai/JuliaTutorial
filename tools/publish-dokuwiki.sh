@@ -10,7 +10,8 @@
 #   - drops the YAML front matter,
 #   - rewrites links between chapters (01-intro-julia.md#x -> tutorials:julia:01-intro-julia#x),
 #   - links notebook names to the notebook on GitHub,
-#   - turns ```mermaid blocks into <mermaid> blocks (DokuWiki "mermaid" plugin).
+#   - renders ```mermaid diagrams to PNG images in media/<namespace>/ (tools/dokuwiki-mermaid.py,
+#     mermaid-cli via npx on first use) and shows them as {{tutorials:julia:...png}}.
 # Formulas ($...$, $$...$$) are left as they are, for the DokuWiki "mathjax" plugin.
 #
 # Settings (environment variables):
@@ -26,6 +27,7 @@ wiki_repo="${DOKUWIKI_REPO:-$HOME/AnalyticsResearchCluster/dokuwiki-arc-content}
 namespace="${DOKUWIKI_NAMESPACE:-tutorials:julia}"
 notebook_url="${NOTEBOOK_URL:-https://github.com/molnarai/JuliaTutorial/blob/main/notebooks}"
 out="$wiki_repo/pages/${namespace//://}"
+media="$wiki_repo/media/${namespace//://}"
 
 ref=""
 commit=false
@@ -72,20 +74,29 @@ for f in "$src"/*.md; do
       s{`(?:notebooks/)?([A-Za-z0-9_.-]+\.ipynb)`}{[`notebooks/$1`]($ENV{NB}/$1)}g;   # notebooks
     ' "$f" \
   | "$converter" --to-dokuwiki \
-  | perl -0pe 's{^<code mermaid>\n(.*?)^</code>$}{<mermaid>\n$1</mermaid>}gms' \
+  | "$root/tools/dokuwiki-mermaid.py" "$name" "$namespace" "$media" \
   > "$out/$name.txt"
   echo "$out/$name.txt"
 done
 
+# Remove diagram images that no page uses any more (only files named <page>-<hash>.png).
+if [[ -d "$media" ]]; then
+  for img in "$media"/*-??????????.png; do
+    [[ -e "$img" ]] || continue
+    grep -qF ":$(basename "$img")?" "$out"/*.txt || rm -f "$img"
+  done
+fi
+
 if $commit; then
   cd "$wiki_repo"
   rel="pages/${namespace//://}"
-  git add -A -- "$rel"
-  if git diff --cached --quiet -- "$rel"; then
+  mrel="media/${namespace//://}"
+  git add -A -- "$rel" "$mrel"
+  if git diff --cached --quiet -- "$rel" "$mrel"; then
     echo "publish-dokuwiki: no changes in $rel"
   else
     source_rev="$(git -C "$root" rev-parse --short "${ref:-HEAD}")"
-    git commit --quiet -m "Update Julia tutorial ($namespace) from JuliaTutorial@$source_rev" -- "$rel"
+    git commit --quiet -m "Update Julia tutorial ($namespace) from JuliaTutorial@$source_rev" -- "$rel" "$mrel"
     git push --quiet origin HEAD
     echo "publish-dokuwiki: committed and pushed $rel"
   fi

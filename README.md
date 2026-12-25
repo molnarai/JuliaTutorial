@@ -96,9 +96,13 @@ render hooks in `layouts/_default/_markup/` (Mermaid and `.md` links).
 `~/bin/dokuwiki-converter` into
 `~/AnalyticsResearchCluster/dokuwiki-arc-content/pages/tutorials/julia/`
 (`_index.md` becomes `start.txt`). It rewrites chapter links to
-`tutorials:julia:` page IDs, links the notebooks to GitHub, and turns Mermaid
-blocks into `<mermaid>` tags. With `--commit` it also commits and pushes the
-wiki content repository.
+`tutorials:julia:` page IDs and links the notebooks to GitHub. The wiki has no
+Mermaid plugin, so `tools/dokuwiki-mermaid.py` renders every diagram to a PNG in
+`media/tutorials/julia/` with mermaid-cli (`mmdc`, or `npx
+@mermaid-js/mermaid-cli`, which needs Node.js and downloads a headless browser
+on first use). Image names contain a hash of the diagram, so only changed
+diagrams are rendered again. With `--commit` the script also commits and pushes
+the pages and images to the wiki content repository.
 
 The pre-push hook `tools/git-hooks/pre-push` runs it with `--commit` whenever
 `main` is pushed to `origin`, using `docs/` as pushed. Enable it once per clone
