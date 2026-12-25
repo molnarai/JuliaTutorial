@@ -44,6 +44,18 @@ jobs:
         id: pages
         uses: actions/configure-pages@v6
 
+      # Turn notebook names into links to the notebook on GitHub, in this build only:
+      #   **Notebook:** `notebooks/01-intro-julia.ipynb`  and  | `01-intro-julia.ipynb` |  (chapter table)
+      # docs/ in the repository stays unchanged, so the DokuWiki export is not affected.
+      - name: Link notebooks to GitHub
+        env:
+          NOTEBOOK_URL: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.ref_name }}/notebooks
+        run: |
+          sed -i -E \
+            -e "s#\`(notebooks/)?([A-Za-z0-9_.-]+\.ipynb)\`#[\`notebooks/\2\`](${NOTEBOOK_URL}/\2)#g" \
+            docs/*.md
+          grep -h '\.ipynb' docs/*.md
+
       # The site lives in tools/hugo and mounts docs/ as its content (see tools/build-hugo.sh).
       # base_url becomes https://julia-tutorial.molnar.ai once the custom domain is set in the repo's Pages settings.
       - name: Build with Hugo
