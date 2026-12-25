@@ -92,6 +92,22 @@ render hooks in `layouts/_default/_markup/` (Mermaid and `.md` links).
 
 ### B) DokuWiki pages
 
+**ARC wiki.** `tools/publish-dokuwiki.sh` converts `docs/` with
+`~/bin/dokuwiki-converter` into
+`~/AnalyticsResearchCluster/dokuwiki-arc-content/pages/tutorials/julia/`
+(`_index.md` becomes `start.txt`). It rewrites chapter links to
+`tutorials:julia:` page IDs, links the notebooks to GitHub, and turns Mermaid
+blocks into `<mermaid>` tags. With `--commit` it also commits and pushes the
+wiki content repository.
+
+The pre-push hook `tools/git-hooks/pre-push` runs it with `--commit` whenever
+`main` is pushed to `origin`, using `docs/` as pushed. Enable it once per clone
+with `git config core.hooksPath tools/git-hooks`; skip it for one push with
+`SKIP_DOKUWIKI=1 git push`. A failed publish prints a warning and does not
+stop the push.
+
+**Generic DokuWiki (pandoc).**
+
 ```bash
 tools/md2dokuwiki.sh            # writes build/dokuwiki/julia/*.txt
 tools/md2dokuwiki.sh courses:julia     # another namespace
@@ -101,5 +117,4 @@ Copy the generated folder into `<dokuwiki>/data/pages/`. `_index.md` becomes
 the namespace start page. Install two DokuWiki plugins: **mathjax** for the
 formulas and **mermaid** for the diagrams. The conversion uses pandoc with the
 Lua filter `tools/dokuwiki.lua`.
-# JuliaTutorial
-# JuliaTutorial
+

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Git pre-push hook: when main is pushed to origin, publish the tutorial to the ARC DokuWiki
+# (convert docs/ as pushed, then commit and push the dokuwiki-arc-content repo).
+#
+# Install once:   git config core.hooksPath tools/git-hooks
+# Skip once:      SKIP_DOKUWIKI=1 git push
+#
+# A failure here only prints a warning; it never blocks the push.
+remote="$1"
+[[ "$remote" == "origin" && -z "${SKIP_DOKUWIKI:-}" ]] || exit 0
+
+root="$(git rev-parse --show-toplevel)"
+zero="0000000000000000000000000000000000000000"
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [[ "$remote_ref" == "refs/heads/main" && "$local_sha" != "$zero" ]]; then
+    echo "pre-push: publishing docs/ ($local_sha) to the ARC DokuWiki"
+    if ! "$root/tools/publish-dokuwiki.sh" --ref "$local_sha" --commit >/dev/null; then
+      echo "pre-push: WARNING: DokuWiki publish failed; run tools/publish-dokuwiki.sh --commit by hand" >&2
+    fi
+  fi
+done
+exit 0
