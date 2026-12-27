@@ -81,14 +81,16 @@ Actions workflow `.github/workflows/hugo.yaml` builds the same site and deploys
 it to GitHub Pages at https://julia-tutorial.molnar.ai (a CNAME record in the
 Route53 zone `molnar.ai` pointing to `molnarai.github.io`).
 
-`tools/hugo/` is a small self-contained site (no theme to install). It mounts
-`docs/` as its content folder, renders formulas with KaTeX and diagrams with
-Mermaid, and resolves the `.md` links.
+`tools/hugo/` holds only the settings of the site. It mounts `docs/` as its
+content folder; layouts, styles, formulas, diagrams, `.md` links and the links
+to the notebooks come from the shared theme
+[molnar-hugo-theme](https://github.com/molnarai/molnar-hugo-theme).
+`tools/hugo/go.mod` pins the theme's version. The first build downloads it,
+which needs [Go](https://go.dev). To take the newest version:
 
-To use the documents inside an existing Hugo site or theme instead, copy
-`docs/*.md` into its `content/` folder and take over three things from
-`tools/hugo/`: the `passthrough` block of `hugo.toml` (formulas), and the two
-render hooks in `layouts/_default/_markup/` (Mermaid and `.md` links).
+```bash
+cd tools/hugo && hugo mod get -u github.com/molnarai/molnar-hugo-theme && hugo mod tidy
+```
 
 ### B) DokuWiki pages
 

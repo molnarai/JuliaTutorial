@@ -1,4 +1,5 @@
 # Builds tools/hugo (content: docs/) and deploys it to https://julia-tutorial.molnar.ai
+# The steps are shared by all molnar.ai sites: molnarai/molnar-hugo-theme/.github/workflows/site.yml
 name: Deploy Hugo site to Pages
 
 on:
@@ -20,70 +21,8 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
-defaults:
-  run:
-    shell: bash
-
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    env:
-      HUGO_VERSION: 0.140.2
-    steps:
-      - name: Install Hugo CLI
-        run: |
-          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
-          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
-
-      - name: Checkout
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v6
-
-      # Turn notebook names into links to the notebook on GitHub, in this build only:
-      #   **Notebook:** `notebooks/01-intro-julia.ipynb`  and  | `01-intro-julia.ipynb` |  (chapter table)
-      # docs/ in the repository stays unchanged, so the DokuWiki export is not affected.
-      - name: Link notebooks to GitHub
-        env:
-          NOTEBOOK_URL: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.ref_name }}/notebooks
-        run: |
-          sed -i -E \
-            -e "s#\`(notebooks/)?([A-Za-z0-9_.-]+\.ipynb)\`#[\`notebooks/\2\`](${NOTEBOOK_URL}/\2)#g" \
-            docs/*.md
-          grep -h '\.ipynb' docs/*.md
-
-      # The site lives in tools/hugo and mounts docs/ as its content (see tools/build-hugo.sh).
-      # base_url becomes https://julia-tutorial.molnar.ai once the custom domain is set in the repo's Pages settings.
-      - name: Build with Hugo
-        env:
-          HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
-          HUGO_ENVIRONMENT: production
-          TZ: America/New_York
-        run: |
-          hugo \
-            --source tools/hugo \
-            --destination "$GITHUB_WORKSPACE/public" \
-            --cleanDestinationDir \
-            --gc \
-            --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: ./public
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+  site:
+    uses: molnarai/molnar-hugo-theme/.github/workflows/site.yml@v1
+    with:
+      source: tools/hugo

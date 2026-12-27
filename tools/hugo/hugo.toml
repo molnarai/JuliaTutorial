@@ -1,18 +1,23 @@
-# Minimal Hugo site in the molnar.ai house style that renders ../../docs unchanged.
-# Build with tools/build-hugo.sh
-baseURL = "/"
+# Renders ../../docs unchanged with the shared molnar.ai theme (github.com/molnarai/molnar-hugo-theme).
+# Build with tools/build-hugo.sh; the theme's version is pinned in go.mod.
+_merge = "deep"
+baseURL = "https://julia-tutorial.molnar.ai/"
 title = "Julia for Data Scientists"
 languageCode = "en"
 disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
-relativeURLs = true
 
-# The Markdown sources stay in docs/; nothing is copied.
-[[module.mounts]]
-  source = "../../docs"
-  target = "content"
-[[module.mounts]]
-  source = "static"
-  target = "static"
+[params]
+  kind = "tutorial"
+  org = "molnar"
+  chat = true
+  math = true       # KaTeX
+  numbered = true   # chapter numbers in the navigation
+  # `notebooks/name.ipynb` in the text becomes a link; docs/ and the wiki stay as they are
+  notebooks_url = "https://github.com/molnarai/JuliaTutorial/blob/main/notebooks"
+
+# Besides index.html, publish index.json: the text that the chat widget searches.
+[outputs]
+  home = ["html", "json"]
 
 [markup.goldmark.renderer]
   unsafe = false
@@ -24,9 +29,10 @@ relativeURLs = true
     block = [['$$', '$$']]
     inline = [['$', '$']]
 
-[markup.highlight]
-  noClasses = false   # colors: static/km.css
-
-[params]
-  math = true       # KaTeX
-  numbered = true   # chapter numbers in the navigation
+[module]
+  [[module.imports]]
+    path = "github.com/molnarai/molnar-hugo-theme"
+  # The Markdown sources stay in docs/; nothing is copied.
+  [[module.mounts]]
+    source = "../../docs"
+    target = "content"
