@@ -1,4 +1,4 @@
-# Minimal, theme-free Hugo site that renders ../../docs unchanged.
+# Minimal Hugo site in the molnar.ai house style that renders ../../docs unchanged.
 # Build with tools/build-hugo.sh
 baseURL = "/"
 title = "Julia for Data Scientists"
@@ -25,5 +25,8 @@ relativeURLs = true
     inline = [['$', '$']]
 
 [markup.highlight]
-  noClasses = true
-  style = "github"
+  noClasses = false   # colors: static/km.css
+
+[params]
+  math = true       # KaTeX
+  numbered = true   # chapter numbers in the navigation
