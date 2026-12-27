@@ -1,0 +1,2 @@
+# Besides index.html, publish index.json (layouts/index.json): the text that the chat widget searches.
+home = ["html", "json"]
