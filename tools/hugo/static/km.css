@@ -3,6 +3,48 @@
    Tokens come from the molnar-styled-web-apps skill. Use tokens, not hex values. */
 
 :root,
+[data-theme="light"] {
+  color-scheme: light;
+  --km-page: #ffffff;
+  --km-surface: #eef0f4;
+  --km-card: #ffffff;
+  --km-surface-hover: #e1e5ec;
+  --km-card-hover: #daeff9;
+  --km-input: #ffffff;
+  --km-border: #c5cad3;
+  --km-divider: #c5cad3;
+  --km-pill: #eef0f4;
+  --km-pill-border: #c5cad3;
+  --km-pill-text: #4a5160;
+  --km-text: #282c34;
+  --km-text-muted: #5f6673;
+  --km-input-text: #282c34;
+  --km-highlight: #005a9e;
+  --km-accent: #0078d4;
+  --km-accent-hover: #106ebe;
+  --km-on-accent: #ffffff;
+  --km-selected: #daeff9;
+  --km-on-selected: #282c34;
+  --km-edge-shadow: rgba(40, 44, 52, 0.15);
+  --km-show-on-dark: none;
+  --km-show-on-light: inline;
+
+  --viz-1: #2a78d6;
+  --viz-2: #eb6834;
+  --viz-3: #1baf7a;
+  --viz-4: #eda100;
+  --viz-grid: #dde1e8;
+
+  --code-comment: #5f6673;
+  --code-keyword: #005a9e;
+  --code-string: #1b6e3c;
+  --code-number: #a8500f;
+  --code-function: #7a5600;
+  --code-type: #6b3fa0;
+  --code-punctuation: #4a5160;
+  --viz-axis: #c5cad3;
+}
+
 [data-theme="dark"] {
   color-scheme: dark;
   --km-page: #000000;
@@ -45,48 +87,6 @@
   --code-type: #d0b3f5;
   --code-punctuation: #c5cad3;
   --viz-axis: #5a6377;
-}
-
-[data-theme="light"] {
-  color-scheme: light;
-  --km-page: #ffffff;
-  --km-surface: #eef0f4;
-  --km-card: #ffffff;
-  --km-surface-hover: #e1e5ec;
-  --km-card-hover: #daeff9;
-  --km-input: #ffffff;
-  --km-border: #c5cad3;
-  --km-divider: #c5cad3;
-  --km-pill: #eef0f4;
-  --km-pill-border: #c5cad3;
-  --km-pill-text: #4a5160;
-  --km-text: #282c34;
-  --km-text-muted: #5f6673;
-  --km-input-text: #282c34;
-  --km-highlight: #005a9e;
-  --km-accent: #0078d4;
-  --km-accent-hover: #106ebe;
-  --km-on-accent: #ffffff;
-  --km-selected: #daeff9;
-  --km-on-selected: #282c34;
-  --km-edge-shadow: rgba(40, 44, 52, 0.15);
-  --km-show-on-dark: none;
-  --km-show-on-light: inline;
-
-  --viz-1: #2a78d6;
-  --viz-2: #eb6834;
-  --viz-3: #1baf7a;
-  --viz-4: #eda100;
-  --viz-grid: #dde1e8;
-
-  --code-comment: #5f6673;
-  --code-keyword: #005a9e;
-  --code-string: #1b6e3c;
-  --code-number: #a8500f;
-  --code-function: #7a5600;
-  --code-type: #6b3fa0;
-  --code-punctuation: #4a5160;
-  --viz-axis: #c5cad3;
 }
 
 :root {
@@ -227,8 +227,8 @@ main > pre, main > .highlight pre, li > pre, li > .highlight pre { border: 1px s
 pre.mermaid { margin: 1.4rem 0; padding: 0; border: 0; background: none; text-align: center; }
 /* the "m" draws itself until the diagram is there */
 pre.mermaid:not([data-processed]) { min-height: 9rem; overflow: hidden; color: transparent;
-  background: url(imgs/favicon-draw-white.svg) center / 64px no-repeat; }
-[data-theme="light"] pre.mermaid:not([data-processed]) { background-image: url(imgs/favicon-draw.svg); }
+  background: url(imgs/favicon-draw.svg) center / 64px no-repeat; }
+[data-theme="dark"] pre.mermaid:not([data-processed]) { background-image: url(imgs/favicon-draw-white.svg); }
 
 /* ------------------------------------------------------------- narrower -- */
 

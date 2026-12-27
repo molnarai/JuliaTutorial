@@ -1,17 +1,17 @@
 {{- /* molnar.ai house style. The same file in every tutorial; see static/km.css.
        Site-specific: layouts/partials/switch.html and site-script.html, [params] in hugo.toml. */ -}}
 <!DOCTYPE html>
-<html lang="{{ site.Language.Lang }}" data-theme="dark">
+<html lang="{{ site.Language.Lang }}" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#ffffff">
   <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
   {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
   <link rel="icon" type="image/svg+xml" href="{{ "imgs/favicon.svg" | relURL }}">
   <link rel="alternate icon" href="{{ "imgs/favicon.ico" | relURL }}">
   <script>
-    /* apply the requested or saved theme before first paint */
+    /* light, unless the reader asked for dark; applied before first paint */
     (function () {
       var theme = new URLSearchParams(location.search).get("theme");
       try { theme = theme || localStorage.getItem("km-theme"); } catch (e) {}
@@ -31,8 +31,8 @@
   <a class="site" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
   {{ if templates.Exists "partials/switch.html" }}{{ partial "switch.html" . }}{{ end }}
   <div class="segmented" role="group" aria-label="Theme">
-    <button type="button" data-theme-choice="dark" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark</span></button>
-    <button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Light</span></button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark</span></button>
+    <button type="button" data-theme-choice="light" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Light</span></button>
   </div>
 </header>
 <div class="layout">
