@@ -15,9 +15,15 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
   # `notebooks/name.ipynb` in the text becomes a link; docs/ and the wiki stay as they are
   notebooks_url = "https://github.com/molnarai/JuliaTutorial/blob/main/notebooks"
 
-# Besides index.html, publish index.json: the text that the chat widget searches.
+# How the tutorial appears on https://www.molnar.ai/learn/. Its picture: tools/hugo/assets/imgs/tiles/julia.png (3:2)
+[params.catalog]
+  id = "julia"
+  summary = "For people who already do data science in Python or R."
+  topics = ["julia", "data-science"]
+
+# Besides index.html, publish index.json (the text that the chat widget searches) and catalog.json (for the Learn page).
 [outputs]
-  home = ["html", "json"]
+  home = ["html", "json", "catalog"]
 
 [markup.goldmark.renderer]
   unsafe = false
