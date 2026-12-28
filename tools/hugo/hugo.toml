@@ -19,7 +19,10 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 [params.catalog]
   id = "julia"
   summary = "For people who already do data science in Python or R."
-  topics = ["julia", "data-science"]
+  updated = "2026-12-24"   # change it with the text: the page sorts by it
+  languages = ["Julia"]
+  concepts = ["data-science", "statistics", "machine-learning"]
+  # used_in = ["msa8700"]   # classes that link to this tutorial
 
 # Besides index.html, publish index.json (the text that the chat widget searches) and catalog.json (for the Learn page).
 [outputs]
